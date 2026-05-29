@@ -568,6 +568,278 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* --- ACCESIBILIDAD Y RESPONSIVIDAD MÓVIL --- */
+        .menu-toggle {
+            display: none;
+        }
+
+        /* --- ESTILOS DE ÁREAS DE PRÁCTICA (SIGUIENDO EL EJEMPLO DE NUESTRO EQUIPO) --- */
+        .practice-img-wrapper {
+            height: 250px; /* Misma altura que las imágenes del equipo */
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .practice-img-wrapper i {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .team-card:hover .practice-img-wrapper i {
+            transform: scale(1.15);
+        }
+
+        .modal-practice-icon-wrapper {
+            flex: 0 0 350px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-practice-icon-wrapper i {
+            font-size: 5rem;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .modal-practice-icon-wrapper {
+                flex: 0 0 auto;
+                height: 200px;
+                width: 100%;
+            }
+        }
+
+        /* Estilos optimizados de Modales Responsivos */
+        .modal-team-content {
+            background: #fff;
+            max-width: 900px;
+            width: 95%;
+            border-radius: 8px;
+            position: relative;
+            animation: fadeUp 0.4s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: stretch;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-team-card {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            margin-bottom: 0;
+            box-shadow: none;
+            border-top: none;
+        }
+
+        .modal-team-img-wrapper {
+            flex: 0 0 350px;
+            overflow: hidden;
+            background-color: var(--primary-color);
+        }
+
+        .modal-team-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .modal-team-info {
+            padding: 3rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* Botón de cerrar premium circular */
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #555;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            
+            /* Resets explícitos para asegurar centrado tipográfico perfecto */
+            padding: 0;
+            margin: 0;
+            line-height: 1;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .close-modal:hover, .close-modal:focus {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: rotate(90deg);
+            outline: none;
+        }
+
+        /* Botón cerrar inferior */
+        .close-btn-bottom {
+            width: 100%;
+            margin-top: 1.5rem;
+            margin-left: 0;
+            margin-right: 0;
+            text-align: center;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                position: relative;
+            }
+
+            /* Hamburguesa de Menú */
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                width: 28px;
+                height: 20px;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                z-index: 1010;
+                padding: 0;
+                order: 3;
+            }
+
+            .menu-toggle span {
+                width: 100%;
+                height: 3px;
+                background-color: var(--text-light);
+                border-radius: 2px;
+                transition: all 0.3s ease;
+            }
+
+            /* Animaciones hamburguesa */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+                background-color: var(--accent-color);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+                background-color: var(--accent-color);
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: rgba(15, 28, 46, 0.98);
+                backdrop-filter: blur(15px);
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+                transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                padding: 6rem 2rem 2rem 2rem;
+                z-index: 1005;
+                display: block;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 1.1rem;
+                display: block;
+                width: 100%;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            nav a.cta-header {
+                background-color: var(--accent-color);
+                color: var(--primary-color) !important;
+                border-bottom: none;
+                border-radius: 6px;
+                text-align: center;
+                margin-top: 1rem;
+            }
+
+            /* Oficinas Responsivo */
+            .office-card {
+                flex-direction: column;
+            }
+            
+            .office-map {
+                min-height: 250px;
+            }
+
+            /* Director Card Responsivo */
+            .director-img-wrapper {
+                flex: 0 0 250px;
+            }
+
+            /* Modal Adaptable a Móvil */
+            .modal-team-content {
+                flex-direction: column;
+                max-height: 85vh;
+                width: 90%;
+                overflow-y: auto;
+                display: block;
+            }
+
+            .modal-team-card {
+                flex-direction: column;
+            }
+
+            .modal-team-img-wrapper {
+                flex: 0 0 auto;
+                height: 220px;
+                width: 100%;
+            }
+
+            .modal-team-info {
+                padding: 2rem 1.5rem;
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 2rem 1.5rem;
+            }
+        }
     </style>
 </head>
 
@@ -579,12 +851,17 @@
                 <img src="IMG/Logo-Vivas.jpg" alt="Logotipo VA">
                 Vivas Abogados
             </a>
-            <nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="mainNav">
                 <ul>
-                    <li><a href="#expertis">Áreas de práctica</a></li>
-                    <li><a href="#equipo">Equipo</a></li>
-                    <li><a href="#oficinas">Ubicación</a></li>
-                    <li><a href="#contacto" class="cta-header" onclick="openModal()">Consultoría</a></li>
+                    <li><a href="#expertis" onclick="closeMenu()">Áreas de práctica</a></li>
+                    <li><a href="#equipo" onclick="closeMenu()">Equipo</a></li>
+                    <li><a href="#oficinas" onclick="closeMenu()">Ubicación</a></li>
+                    <li><a href="#contacto" class="cta-header" onclick="closeMenu(); openModal()">Consultoría</a></li>
                 </ul>
             </nav>
         </div>
@@ -621,48 +898,75 @@
             </div>
 
             <div class="grid-4">
-                <div class="card practice-card reveal">
-                    <i class="fas fa-file-signature"></i>
-                    <h3>Controversias administrativas</h3>
-                    <p class="text-muted">Nulidad de sanciones administrativas como son multas o clausuras, 
-                        por la inobservancia de la normativa de establecimientos mercantiles o el no pago de 
-                        impuestos, entre otros..</p>
+                <!-- 1 -->
+                <div class="card team-card reveal" style="cursor: pointer;" onclick="openModal('modalPracticeAdmin')" tabindex="0" role="button" aria-label="Ver detalles de Controversias administrativas">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Controversias administrativas</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal" style="transition-delay: 0.1s;">
-                    <i class="fas fa-home"></i>
-                    <h3>Controversias civiles</h3>
-                    <p class="text-muted">Cumplimiento de contratos o su interpretación; las derivadas con los derechos de propiedad y de posesión de 
-                        inmuebles, entre otras.</p>
+                <!-- 2 -->
+                <div class="card team-card reveal" style="transition-delay: 0.1s; cursor: pointer;" onclick="openModal('modalPracticeCiviles')" tabindex="0" role="button" aria-label="Ver detalles de Controversias civiles">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Controversias civiles</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal" style="transition-delay: 0.2s;">
-                    <i class="fas fa-users"></i>
-                    <h3>Controversias familiares</h3>
-                    <p class="text-muted">Las que tienen que ver con el estado civil de las personas, el patrimonio de la familia, 
-                        herencias (sucesiones), alimentos, guarda, custodia y convivencia.</p>
+                <!-- 3 -->
+                <div class="card team-card reveal" style="transition-delay: 0.2s; cursor: pointer;" onclick="openModal('modalPracticeFamiliares')" tabindex="0" role="button" aria-label="Ver detalles de Controversias familiares">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Controversias familiares</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal" style="transition-delay: 0.3s;">
-                    <i class="fas fa-handshake"></i>
-                    <h3>Controversias mercantiles</h3>
-                    <p class="text-muted">Cobro de deudas amparadas en títulos ejecutivos de crédito (pagarés); cobro de facturas; 
-                        nulidad de cargos o transferencias no reconocidas, etcétera.</p>
+                <!-- 4 -->
+                <div class="card team-card reveal" style="transition-delay: 0.3s; cursor: pointer;" onclick="openModal('modalPracticeMercantiles')" tabindex="0" role="button" aria-label="Ver detalles de Controversias mercantiles">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Controversias mercantiles</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal">
-                    <i class="fas fa-gavel"></i>
-                    <h3>Procedimientos penales</h3>
-                    <p class="text-muted">Elaboración y seguimiento de denuncias en contra de personas por la  comisión de conductas constitutivas de delitos; 
-                        asimismo, defensa ante el ministerio público o jueces penales.</p>
+                <!-- 5 -->
+                <div class="card team-card reveal" style="cursor: pointer;" onclick="openModal('modalPracticePenales')" tabindex="0" role="button" aria-label="Ver detalles de Procedimientos penales">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Procedimientos penales</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal" style="transition-delay: 0.1s;">
-                    <i class="fas fa-briefcase"></i>
-                    <h3>Controversias laborales</h3>
-                    <p class="text-muted">Asistencia legal en caso de despidos injustificados, 
-                        no reconocimiento o pago de prestaciones laborales; conflictos colectivos de trabajo.</p>
+                <!-- 6 -->
+                <div class="card team-card reveal" style="transition-delay: 0.1s; cursor: pointer;" onclick="openModal('modalPracticeLaborales')" tabindex="0" role="button" aria-label="Ver detalles de Controversias laborales">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Controversias laborales</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
-                <div class="card practice-card reveal" style="transition-delay: 0.2s;">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>Compliance</h3>
-                    <p class="text-muted">Implementación de sistemas para que los entes corporativos privados cumplan con toda la normativa en cuanto a su operatividad, 
-                        como son las cuestiones de salubridad, seguridad social, laboral, penal, administrativo y fiscal.</p>
+                <!-- 7 -->
+                <div class="card team-card reveal" style="transition-delay: 0.2s; cursor: pointer;" onclick="openModal('modalPracticeCompliance')" tabindex="0" role="button" aria-label="Ver detalles de Compliance">
+                    <div class="practice-img-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Compliance</h3>
+                        <span class="team-role">Área de práctica</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -687,33 +991,33 @@
                             y Amparo por la misma casa de estudios, y especialista en Juicios Orales en Materia Penal
                             por el Instituto Profesional Educativo del Sureste.
 
-                            Con más de 15 años de andar profesional, ha transitado por diversas áreas de la disciplina
+                            <p>Con más de 15 años de andar profesional, ha transitado por diversas áreas de la disciplina
                             jurídica. Destaca su etapa de servidor público judicial en juzgados penales del fuero común,
                             así como en diversos órganos del Poder Judicial de la Federación, como son Centro de
                             Justicia Penal Federal, Juzgado de Distrito con ámbito competencial mixto, y especializado
-                            en procesos penales federales y amparo penal.
+                            en procesos penales federales y amparo penal.</p>
 
-                            También, como servidor de la administración pública estatal en entes como son la Secretaría
-                            del Trabajo y el Registro Público de la Propiedad y del Comercio.
+                            <p>También, como servidor de la administración pública estatal en entes como son la Secretaría
+                            del Trabajo y el Registro Público de la Propiedad y del Comercio.</p>
 
-                            En el ámbito legislativo, fue coordinador de asesores de la diputada Areli Madrid Tovilla,
+                            <p>En el ámbito legislativo, fue coordinador de asesores de la diputada Areli Madrid Tovilla,
                             presidenta de la Comisión de Transparencia y Anticorrupción de la LXII Legislatura, así como
-                            asesor de Patricia Mass Lazos, diputada del Congreso chiapaneco, LXVII Legislatura.
+                            asesor de Patricia Mass Lazos, diputada del Congreso chiapaneco, LXVII Legislatura.</p>
 
-                            Coordinó asesores del Subsecretario Jurídico de la Secretaría Jurídica y de Transparencia
+                            <p>Coordinó asesores del Subsecretario Jurídico de la Secretaría Jurídica y de Transparencia
                             del Comité Ejecutivo Nacional del Partido Revolucionario Institucional, periodo en el que se
                             revisó el contenido de los promocionales del partido en más de 16 procesos electorales en el
-                            país, y se supervisó jurídicamente las campañas de los precandidatos y candidatos.
+                            país, y se supervisó jurídicamente las campañas de los precandidatos y candidatos.</p>
 
-                            En el ejercicio de la abogacía, su experiencia destaca en el litigio administrativo y de
-                            amparo.
+                            <p>En el ejercicio de la abogacía, su experiencia destaca en el litigio administrativo y de
+                            amparo.</p>
                         </p>
                     </div>
                 </div>
             </div>
 
             <div class="grid-4">
-                <div class="card team-card reveal" style="cursor: pointer;" onclick="openModal('modalMercedes')">
+                <div class="card team-card reveal" style="cursor: pointer;" onclick="openModal('modalMercedes')" tabindex="0" role="button" aria-label="Ver biografía de Mercedes del Carmen Sántiz Gómez">
                     <div class="team-img-wrapper">
                         <img src="IMG/_DSC0251-Editar.jpg" alt="Mercedes del Carmen Sántiz Gómez"
                             style="object-position: center;">
@@ -723,9 +1027,9 @@
                         <span class="team-role">Coordinadora de litigio</span>
                     </div>
                 </div>
-
+ 
                 <div class="card team-card reveal" style="transition-delay: 0.1s; cursor: pointer;"
-                    onclick="openModal('modalJorge')">
+                    onclick="openModal('modalJorge')" tabindex="0" role="button" aria-label="Ver biografía de Jorge Alberto Pérez Hernández">
                     <div class="team-img-wrapper">
                         <img src="IMG/Jorge Perez.jpeg" alt="Jorge Alberto Pérez Hernández">
                     </div>
@@ -734,9 +1038,9 @@
                         <span class="team-role">Asociado especialista en derecho penal</span>
                     </div>
                 </div>
-
+ 
                 <div class="card team-card reveal" style="transition-delay: 0.2s; cursor: pointer;"
-                    onclick="openModal('modalJavier')">
+                    onclick="openModal('modalJavier')" tabindex="0" role="button" aria-label="Ver biografía de Javier Rosel Natarén Sánchez">
                     <div class="team-img-wrapper">
                         <img src="IMG/Javier Natarem.jpeg" alt="Javier Rosel Natarén Sánchez">
                     </div>
@@ -819,12 +1123,11 @@
         </div>
     </footer>
 
-    <div id="modalConsultoria" class="modal">
+    <div id="modalConsultoria" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="consultoriaTitle">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">×</span>
-            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem; text-align: center;">Solicitar Consultoría
-            </h2>
-            <form onsubmit="event.preventDefault(); closeModal(); alert('Mensaje enviado a Vivas Abogados.');">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalConsultoria')"><i class="fas fa-times"></i></button>
+            <h2 id="consultoriaTitle" style="color: var(--primary-color); margin-bottom: 1.5rem; text-align: center;">Solicitar Consultoría</h2>
+            <form onsubmit="event.preventDefault(); closeModal('modalConsultoria'); alert('Mensaje enviado a Vivas Abogados.');">
                 <div class="form-group">
                     <label>Nombre / Empresa</label>
                     <input type="text" required>
@@ -849,94 +1152,201 @@
                     <textarea rows="3"></textarea>
                 </div>
                 <button type="submit" class="btn btn-accent" style="width: 100%;">Enviar Solicitud</button>
+                <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalConsultoria')">Cerrar</button>
             </form>
         </div>
     </div>
 
-    <div id="modalMercedes" class="modal">
-        <div class="modal-content"
-            style="max-width: 900px; padding: 0; overflow: hidden; display: flex; align-items: stretch;">
-            <span class="close-modal" onclick="closeModal('modalMercedes')"
-                style="z-index: 10; top: 15px; right: 20px; color: #333;">×</span>
-            <div class="director-card"
-                style="margin-bottom: 0; box-shadow: none; border-top: none; display: flex; flex: 1;">
-                <div class="director-img-wrapper" style="flex: 0 0 350px;">
-                    <img src="IMG/_DSC0251-Editar.jpg" alt="Mercedes del Carmen Sántiz Gómez"
-                        style="object-position: center; height: 100%;">
+    <div id="modalMercedes" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mercedesTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalMercedes')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-team-img-wrapper">
+                    <img src="IMG/_DSC0251-Editar.jpg" alt="Mercedes del Carmen Sántiz Gómez">
                 </div>
-                <div class="director-info" style="padding: 3rem; flex: 1; align-self: center;">
-                    <h3>Mercedes del Carmen Sántiz Gómez</h3>
+                <div class="modal-team-info">
+                    <h3 id="mercedesTitle">Mercedes del Carmen Sántiz Gómez</h3>
                     <span class="director-role">Coordinadora de litigio</span>
                     <div class="director-bio">
-                        <p>Licenciada en Derecho, egresada de la Facultad de Derecho de la Universidad Autónoma de
-                            Chiapas, con sede en San Cristóbal de Las Casas, Chiapas.
-                            Abogada en ejercicio con experiencia de 5 años en litigio laboral, Familiar, Civil y penal.
-                            Cuenta con certificaciones en diversos cursos, diplomados y seminarios de Amparo,
-                            Procedimientos Civiles y Familiares y Formación en Materia de Justicia Laboral, impartidos
-                            por la Suprema Corte de Justicia de la Nación, la Escuela Nacional de Formación Judicial del
-                            Poder Judicial de la Federación, el Instituto de Formación, Profesionalización y Carrera
-                            Judicial del Poder Judicial del Estado de Chiapas y el Centro de Formación Judicial del
-                            Instituto de la Judicatura del Estado de Nuevo León.</p>
+                        <p>Licenciada en Derecho, egresada de la Facultad de Derecho de la Universidad Autónoma de Chiapas, con sede en San Cristóbal de Las Casas, Chiapas. Abogada en ejercicio con experiencia de 5 años en litigio laboral, Familiar, Civil y penal. Cuenta con certificaciones en diversos cursos, diplomados y seminarios de Amparo, Procedimientos Civiles y Familiares y Formación en Materia de Justicia Laboral, impartidos por la Suprema Corte de Justicia de la Nación, la Escuela Nacional de Formación Judicial del Poder Judicial de la Federación, el Instituto de Formación, Profesionalización y Carrera Judicial del Poder Judicial del Estado de Chiapas y el Centro de Formación Judicial del Instituto de la Judicatura del Estado de Nuevo León.</p>
                     </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalMercedes')">Cerrar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="modalJorge" class="modal">
-        <div class="modal-content"
-            style="max-width: 900px; padding: 0; overflow: hidden; display: flex; align-items: stretch;">
-            <span class="close-modal" onclick="closeModal('modalJorge')"
-                style="z-index: 10; top: 15px; right: 20px; color: #333;">×</span>
-            <div class="director-card"
-                style="margin-bottom: 0; box-shadow: none; border-top: none; display: flex; flex: 1;">
-                <div class="director-img-wrapper" style="flex: 0 0 350px;">
-                    <img src="IMG/Jorge Perez.jpeg" alt="Jorge Alberto Pérez Hernández" style="height: 100%;">
+    <div id="modalJorge" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="jorgeTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalJorge')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-team-img-wrapper">
+                    <img src="IMG/Jorge Perez.jpeg" alt="Jorge Alberto Pérez Hernández">
                 </div>
-                <div class="director-info" style="padding: 3rem; flex: 1; align-self: center;">
-                    <h3>Jorge Alberto Pérez Hernández</h3>
+                <div class="modal-team-info">
+                    <h3 id="jorgeTitle">Jorge Alberto Pérez Hernández</h3>
                     <span class="director-role">Asociado especialista en derecho penal</span>
-                    <div class="director-bio" style="max-height: 480px; overflow-y: auto; padding-right: 15px;">
-                        <p>Licenciado en Derecho egresado del Centro de Formación Profesional de Chiapas Maya
-                            (Universidad Maya), con sede en Tuxtla Gutiérrez, Chiapas. Maestro en Juicios Orales y
-                            Especialista en Juicios Orales en Materia Penal, por el Instituto Profesional Educativo del
-                            Sureste, con sede en la misma ciudad.<br><br>
-                            Con 19 años de experiencia en el litigio en materia civil, familiar, mercantil y penal. Así
-                            también, con experiencia en el sector privado, siendo Director Jurídico de la Financiera
-                            CRECESAFSA, S.A. DE C.V., SOFOM., de igual forma, ocupó durante dos años el cargo de asesor
-                            jurídico de la sección 47 del SUTERM Sindicato Único de Trabajadores Electricistas de la
-                            República Mexicana, y nueve años como asesor jurídico en el Corporativo Jurídico Cordero
-                            Gallegos.<br><br>
-                            En el ejercicio de la abogacía, es creador de la firma jurídica JP Servicios Jurídicos
-                            Especializados, su experiencia destaca en el litigio en materia penal, por ser especialista
-                            en juicios orales, en su caminar ha recorrido diversos Distritos Judiciales de la entidad
-                            Chiapaneca, así como otros Estados, de los cuales cabe mencionar, CDMX, Estado de México,
-                            Oaxaca, Tabasco.<br><br>
-                            En la docencia, maestro en el área de derecho penal, impartiendo la materia de Taller de
-                            Juicio Oral, en la Universidad Católica de Chiapas, (UCACH), campus Tuxtla.</p>
+                    <div class="director-bio">
+                        <p>Licenciado en Derecho egresado del Centro de Formación Profesional de Chiapas Maya (Universidad Maya), con sede en Tuxtla Gutiérrez, Chiapas. Maestro en Juicios Orales y Especialista en Juicios Orales en Materia Penal, por el Instituto Profesional Educativo del Sureste, con sede en la misma ciudad.<br><br>
+                        Con 19 años de experiencia en el litigio en materia civil, familiar, mercantil y penal. Así también, con experiencia en el sector privado, siendo Director Jurídico de la Financiera CRECESAFSA, S.A. DE C.V., SOFOM., de igual forma, ocupó durante dos años el cargo de asesor jurídico de la sección 47 del SUTERM Sindicato Único de Trabajadores Electricistas de la República Mexicana, y nueve años como asesor jurídico en el Corporativo Jurídico Cordero Gallegos.<br><br>
+                        En el ejercicio de la abogacía, es creador de la firma jurídica JP Servicios Jurídicos Especializados, su experiencia destaca en el litigio en materia penal, por ser especialista en juicios orales, en su caminar ha recorrido diversos Distritos Judiciales de la entidad Chiapaneca, así como otros Estados, de los cuales cabe mencionar, CDMX, Estado de México, Oaxaca, Tabasco.<br><br>
+                        En la docencia, maestro en el área de derecho penal, impartiendo la materia de Taller de Juicio Oral, en la Universidad Católica de Chiapas, (UCACH), campus Tuxtla.</p>
                     </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalJorge')">Cerrar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="modalJavier" class="modal">
-        <div class="modal-content"
-            style="max-width: 900px; padding: 0; overflow: hidden; display: flex; align-items: stretch;">
-            <span class="close-modal" onclick="closeModal('modalJavier')"
-                style="z-index: 10; top: 15px; right: 20px; color: #333;">×</span>
-            <div class="director-card"
-                style="margin-bottom: 0; box-shadow: none; border-top: none; display: flex; flex: 1;">
-                <div class="director-img-wrapper" style="flex: 0 0 350px;">
-                    <img src="IMG/Javier Natarem.jpeg" alt="Javier Rosel Natarén Sánchez" style="height: 100%;">
+    <div id="modalJavier" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="javierTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalJavier')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-team-img-wrapper">
+                    <img src="IMG/Javier Natarem.jpeg" alt="Javier Rosel Natarén Sánchez">
                 </div>
-                <div class="director-info" style="padding: 3rem; flex: 1; align-self: center;">
-                    <h3>Javier Rosel Natarén Sánchez</h3>
+                <div class="modal-team-info">
+                    <h3 id="javierTitle">Javier Rosel Natarén Sánchez</h3>
                     <span class="director-role">Asociado especialista en derecho laboral</span>
-                    <div class="director-bio" style="max-height: 480px; overflow-y: auto; padding-right: 15px;">
-                        <p>Con una sólida formación académica y una visión técnica de vanguardia, el Mtro. Javier Rosel Natarén Sánchez lidera la defensa y asesoría en asuntos de alta complejidad. Su perfil único combina la maestría en el derecho penal y la investigación con la precisión de la criminalística de campo.<br><br>
+                    <div class="director-bio">
+                        <p>Con una sólida formación académica y una visión técnica de vanguardia, el Mtro. Javier Rosel Natarén Sánchez lidera la defense y asesoría en asuntos de alta complejidad. Su perfil único combina la maestría en el derecho penal y la investigación con la precisión de la criminalística de campo.<br><br>
                         Como perito experto en grafoscopía y dactiloscopía, aporta una ventaja competitiva inigualable en el litigio civil, familiar y penal, permitiendo una interpretación profunda de la prueba material. Su labor como catedrático e investigador de la UNACH garantiza que cada estrategia legal esté fundamentada en los criterios jurídicos más actuales y en estándares internacionales anticorrupción.</p>
                     </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalJavier')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de Áreas de Práctica -->
+    <div id="modalPracticeAdmin" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceAdminTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeAdmin')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-file-signature"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceAdminTitle">Controversias administrativas</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Nulidad de sanciones administrativas como son multas o clausuras, por la inobservancia de la normativa de establecimientos mercantiles o el no pago de impuestos, entre otros.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeAdmin')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticeCiviles" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceCivilesTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeCiviles')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceCivilesTitle">Controversias civiles</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Cumplimiento de contratos o su interpretación; las derivadas con los derechos de propiedad y de posesión de inmuebles, entre otras.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeCiviles')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticeFamiliares" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceFamiliaresTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeFamiliares')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceFamiliaresTitle">Controversias familiares</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Las que tienen que ver con el estado civil de las personas, el patrimonio de la familia, herencias (sucesiones), alimentos, guarda, custodia y convivencia.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeFamiliares')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticeMercantiles" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceMercantilesTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeMercantiles')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceMercantilesTitle">Controversias mercantiles</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Cobro de deudas amparadas en títulos ejecutivos de crédito (pagarés); cobro de facturas; nulidad de cargos o transferencias no reconocidas, etcétera.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeMercantiles')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticePenales" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practicePenalesTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticePenales')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practicePenalesTitle">Procedimientos penales</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Elaboración y seguimiento de denuncias en contra de personas por la comisión de conductas constitutivas de delitos; asimismo, defensa ante el ministerio público o jueces penales.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticePenales')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticeLaborales" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceLaboralesTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeLaborales')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceLaboralesTitle">Controversias laborales</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Asistencia legal en caso de despidos injustificados, no reconocimiento o pago de prestaciones laborales; conflictos colectivos de trabajo.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeLaborales')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPracticeCompliance" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="practiceComplianceTitle">
+        <div class="modal-team-content">
+            <button class="close-modal" aria-label="Cerrar modal" onclick="closeModal('modalPracticeCompliance')"><i class="fas fa-times"></i></button>
+            <div class="modal-team-card">
+                <div class="modal-practice-icon-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="modal-team-info">
+                    <h3 id="practiceComplianceTitle">Compliance</h3>
+                    <span class="director-role">Área de práctica</span>
+                    <div class="director-bio">
+                        <p>Implementación de sistemas para que los entes corporativos privados cumplan con toda la normativa en cuanto a su operatividad, como son las cuestiones de salubridad, seguridad social, laboral, penal, administrativo y fiscal.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline close-btn-bottom" onclick="closeModal('modalPracticeCompliance')">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -956,20 +1366,89 @@
         }
         reveal();
 
+        /* --- LÓGICA DE MENÚ MÓVIL --- */
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', function() {
+                const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                menuToggle.setAttribute('aria-expanded', !isExpanded);
+                menuToggle.classList.toggle('active');
+                mainNav.classList.toggle('active');
+            });
+        }
+
+        function closeMenu() {
+            if (menuToggle && mainNav) {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+            }
+        }
+
+        // Soporte de accesibilidad por teclado para abrir modales al pulsar Enter o Espacio en las tarjetas (.team-card)
+        document.querySelectorAll('.team-card').forEach(card => {
+            card.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+
+        /* --- LÓGICA DE MODALES --- */
+        let previouslyFocusedElement = null;
+
         function openModal(id) {
             const targetId = typeof id === 'string' ? id : 'modalConsultoria';
-            document.getElementById(targetId).style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+            const modal = document.getElementById(targetId);
+            if (modal) {
+                previouslyFocusedElement = document.activeElement;
+                modal.style.display = 'flex';
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                
+                // Enfocar el botón de cerrar para accesibilidad
+                const closeBtn = modal.querySelector('.close-modal');
+                if (closeBtn) {
+                    closeBtn.focus();
+                }
+            }
         }
+
         function closeModal(id) {
             const targetId = typeof id === 'string' ? id : 'modalConsultoria';
-            document.getElementById(targetId).style.display = 'none';
-            document.body.style.overflow = 'auto';
+            const modal = document.getElementById(targetId);
+            if (modal) {
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = 'auto';
+                
+                // Restaurar el foco previo
+                if (previouslyFocusedElement) {
+                    previouslyFocusedElement.focus();
+                    previouslyFocusedElement = null;
+                }
+            }
         }
+
+        // Cierre con la tecla Escape
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const openModals = document.querySelectorAll('.modal');
+                openModals.forEach(modal => {
+                    if (modal.style.display === 'flex') {
+                        closeModal(modal.id);
+                    }
+                });
+            }
+        });
+
+        // Cierre al hacer click fuera del modal (backdrop)
         window.onclick = function (e) {
             if (e.target.classList.contains('modal')) {
-                e.target.style.display = 'none';
-                document.body.style.overflow = 'auto';
+                closeModal(e.target.id);
             }
         }
     </script>
