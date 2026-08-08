@@ -134,7 +134,7 @@ nav a:not(.cta-header):hover::after {
 .hero {
     min-height: 100vh;
     height: auto;
-    background: linear-gradient(135deg, rgba(15, 28, 46, 0.96), rgba(26, 47, 74, 0.94));
+    background: linear-gradient(135deg, rgba(15, 28, 46, 0.85), rgba(26, 47, 74, 0.85)), url('IMG/VivasAbogadosSuits.png') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;

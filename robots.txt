@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /IMG/
+Allow: /style.css
+Allow: /script.js
+
+Sitemap: https://vivasabogados.com/sitemap.xml
