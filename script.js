@@ -100,7 +100,7 @@ window.onclick = function (e) {
 /* --- ENVÍO DE FORMULARIO DE CONSULTORÍA / CONTACTO --- */
 // Configuración del servicio de envío de correo (Formspree / EmailJS API)
 // Para conectar con tu cuenta de Formspree, actualiza la variable FORMSPREE_ENDPOINT con tu Form ID (ej. https://formspree.io/f/tu_form_id)
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xljrrvvg';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzepvejp';
 
 async function handleContactSubmit(event) {
     event.preventDefault();
